@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<hosts>
+
+    <host>
+        <technicalName>Zabbix Affan</technicalName>
+
+        <visibleName>Zabbix Affan</visibleName>
+
+        <groupName>Windows servers</groupName>
+
+        <interface>
+            <type>agent</type>
+            <useIp>true</useIp>
+            <ip>192.168.0.19</ip>
+            <dns></dns>
+            <port>10050</port>
+        </interface>
+
+        <description>
+            Windows machine running Java applications
+        </description>
+
+        <enabled>true</enabled>
+    </host>
+    <host>
+        <technicalName>Zabbix Saad</technicalName>
+
+        <visibleName>Zabbix Saad</visibleName>
+
+        <groupName>Windows servers</groupName>
+
+        <interface>
+            <type>agent</type>
+            <useIp>true</useIp>
+            <ip>192.168.0.20</ip>
+            <dns></dns>
+            <port>10050</port>
+        </interface>
+
+        <description>
+            Windows machine running Java applications
+        </description>
+
+        <enabled>true</enabled>
+    </host>
+
+
+</hosts>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<items>
+
+    <item>
+        <hostTechnicalName>Zabbix Affan</hostTechnicalName>
+        <name>Agent Availability</name>
+        <key>agent.ping</key>
+        <type>0</type>
+        <valueType>3</valueType>
+        <delay>10s</delay>
+        <history>7d</history>
+        <trends>365d</trends>
+        <description>Checks Zabbix agent availability.</description>
+        <enabled>true</enabled>
+    </item>
+<!--    <item>-->
+<!--        <hostTechnicalName>Zabbix Affan</hostTechnicalName>-->
+<!--        <name>temp checking</name>-->
+<!--        <key>app.aa.status</key>-->
+<!--        <type>0</type>-->
+<!--        <valueType>3</valueType>-->
+<!--        <delay>10s</delay>-->
+<!--        <history>7d</history>-->
+<!--        <trends>365d</trends>-->
+<!--        <description>Checks Zabbix agent availability.</description>-->
+<!--        <enabled>true</enabled>-->
+<!--    </item>-->
+
+<!--    <item>-->
+<!--        <hostTechnicalName>WINDOWS-PC-01</hostTechnicalName>-->
+<!--        <name>Windows Host Name</name>-->
+<!--        <key>system.hostname</key>-->
+<!--        <type>0</type>-->
+<!--        <valueType>1</valueType>-->
+<!--        <delay>60s</delay>-->
+<!--        <history>7d</history>-->
+<!--        <trends>365d</trends>-->
+<!--        <description>Retrieves Windows computer name.</description>-->
+<!--        <enabled>true</enabled>-->
+<!--    </item>-->
+
+<!--    <item>-->
+<!--        <hostTechnicalName>WINDOWS-PC-01</hostTechnicalName>-->
+<!--        <name>Windows System Uptime</name>-->
+<!--        <key>system.uptime</key>-->
+<!--        <type>0</type>-->
+<!--        <valueType>3</valueType>-->
+<!--        <delay>60s</delay>-->
+<!--        <history>7d</history>-->
+<!--        <trends>365d</trends>-->
+<!--        <description>Monitors Windows system uptime.</description>-->
+<!--        <enabled>true</enabled>-->
+<!--    </item>-->
+
+</items>

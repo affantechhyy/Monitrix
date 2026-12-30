@@ -1,0 +1,25 @@
+
+### Zabbix API version
+POST {{zabbixUrl}}
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "method": "apiinfo.version",
+  "params": {},
+  "id": 1
+}
+
+### Get all monitored hosts
+POST {{zabbixUrl}}
+Content-Type: application/json
+Authorization: Bearer {{zabbixToken}}
+
+{
+  "jsonrpc": "2.0",
+  "method": "host.get",
+  "params": {
+    "output": ["hostid", "host", "name", "status"]
+  },
+  "id": 2
+}
