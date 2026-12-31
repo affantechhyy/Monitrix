@@ -29,20 +29,6 @@ public class ZabbixApiClient {
 
     private final AtomicLong requestId = new AtomicLong(1);
 
-//    public ZabbixApiClient(
-//            RestTemplateBuilder builder,
-//            ObjectMapper objectMapper,
-//            @Value("${zabbix.api-url:}") String apiUrl,
-//            @Value("${zabbix.api-token:}") String apiToken) {
-//
-//        this.restTemplate = builder.build();
-//        this.objectMapper = objectMapper;
-//
-//        this.apiUrl = apiUrl;
-//        this.apiToken = apiToken;
-//    }
-
-
     public ZabbixApiClient(
             RestTemplateBuilder builder,
             ObjectMapper objectMapper,
@@ -92,17 +78,13 @@ public class ZabbixApiClient {
         }
 
         try {
-
             // Step 1: Build JSON-RPC request.
-
-            ObjectNode request =
-                    objectMapper.createObjectNode();
+            ObjectNode request =  objectMapper.createObjectNode();
 
             request.put("jsonrpc", "2.0");
             request.put("method", method);
 
-            JsonNode paramsNode =
-                    objectMapper.valueToTree(params);
+            JsonNode paramsNode = objectMapper.valueToTree(params);
 
             request.set("params", paramsNode);
 
@@ -112,8 +94,7 @@ public class ZabbixApiClient {
 
             // Step 2: Convert JSON request into String.
 
-            String requestBody =
-                    objectMapper.writeValueAsString(request);
+            String requestBody =  objectMapper.writeValueAsString(request);
 
             // Step 3: Configure HTTP headers.
 
@@ -133,37 +114,25 @@ public class ZabbixApiClient {
             headers.setBearerAuth(apiToken);
 
             // Step 4: Create HTTP entity using String.
-
-            HttpEntity<String> entity =
-                    new HttpEntity<>(requestBody, headers);
+            HttpEntity<String> entity = new HttpEntity<>(requestBody, headers);
 
             // Step 5: Send request to Zabbix API.
-
             ResponseEntity<String> response =
-                    restTemplate.exchange(
-                            apiUrl,
-                            HttpMethod.POST,
-                            entity,
-                            String.class
+                    restTemplate.exchange( apiUrl, HttpMethod.POST,
+                            entity, String.class
                     );
 
             // Step 6: Read response.
-
             String responseBody = response.getBody();
-
             if (responseBody == null || responseBody.isBlank()) {
-
                 throw new IllegalStateException(
                         "Empty response received from Zabbix");
             }
 
             // Step 7: Convert response String into JsonNode.
-
-            JsonNode jsonResponse =
-                    objectMapper.readTree(responseBody);
+            JsonNode jsonResponse =  objectMapper.readTree(responseBody);
 
             // Step 8: Check Zabbix API errors.
-
             if (jsonResponse.has("error")) {
 
                 JsonNode error = jsonResponse.path("error");
@@ -175,19 +144,14 @@ public class ZabbixApiClient {
                                 + error.path("data").asText()
                 );
             }
-
             // Step 9: Return result.
-
             return jsonResponse.path("result");
 
         } catch (Exception e) {
-
             if (e instanceof IllegalStateException) {
                 throw (IllegalStateException) e;
             }
-
-            throw new IllegalStateException(
-                    "Failed to communicate with Zabbix API: "
+            throw new IllegalStateException( "Failed to communicate with Zabbix API: "
                             + e.getMessage(),
                     e
             );

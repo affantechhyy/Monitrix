@@ -23,27 +23,27 @@
 
         <enabled>true</enabled>
     </host>
-    <host>
-        <technicalName>Zabbix Saad</technicalName>
+<!--    <host>-->
+<!--        <technicalName>Zabbix Saad</technicalName>-->
 
-        <visibleName>Zabbix Saad</visibleName>
+<!--        <visibleName>Zabbix Saad</visibleName>-->
 
-        <groupName>Windows servers</groupName>
+<!--        <groupName>Windows servers</groupName>-->
 
-        <interface>
-            <type>agent</type>
-            <useIp>true</useIp>
-            <ip>192.168.0.20</ip>
-            <dns></dns>
-            <port>10050</port>
-        </interface>
+<!--        <interface>-->
+<!--            <type>agent</type>-->
+<!--            <useIp>true</useIp>-->
+<!--            <ip>192.168.0.20</ip>-->
+<!--            <dns></dns>-->
+<!--            <port>10050</port>-->
+<!--        </interface>-->
 
-        <description>
-            Windows machine running Java applications
-        </description>
+<!--        <description>-->
+<!--            Windows machine running Java applications-->
+<!--        </description>-->
 
-        <enabled>true</enabled>
-    </host>
+<!--        <enabled>true</enabled>-->
+<!--    </host>-->
 
 
 </hosts>
