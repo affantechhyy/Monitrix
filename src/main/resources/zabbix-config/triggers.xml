@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<triggers>
+
+    <trigger>
+
+        <!-- Unique configuration identifier -->
+        <configId>AGENT_PING_NO_DATA_PC01</configId>
+
+        <!-- Host technical name in Zabbix -->
+        <hostTechnicalName>Zabbix Affan</hostTechnicalName>
+
+        <!-- Trigger displayed name -->
+        <description>Agent Ping - No Data Received</description>
+
+        <!-- Problem condition -->
+        <expression><![CDATA[
+            nodata(/Zabbix Affan/agent.ping,3m)=1
+        ]]></expression>
+
+        <!-- Recovery expression (optional) -->
+        <recoveryExpression></recoveryExpression>
+
+        <!-- Severity: 0 to 5 -->
+        <priority>4</priority>
+
+        <!-- true = enabled, false = disabled -->
+        <enabled>true</enabled>
+
+        <comments>
+            Generates a problem when agent.ping
+            receives no data for three minutes.
+        </comments>
+
+    </trigger>
+
+</triggers>

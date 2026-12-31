@@ -7,9 +7,12 @@ import com.monitoring.backend.dto.HostDTO;
 import com.monitoring.backend.dto.HostGroupDTO;
 import com.monitoring.backend.dto.HostInterfaceDTO;
 
+import com.monitoring.backend.dto.TriggerDTO;
 import com.monitoring.backend.zabbix.client.ZabbixApiClient;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -27,27 +30,12 @@ public class HostQueryService {
 
     public List<HostDTO> getAllHosts() {
 
-        Map<String, Object> params = new LinkedHashMap<>();
-
-        params.put("output", List.of(
-                "hostid",
-                "host",
-                "name",
-                "description",
-                "status",
-                "active_available"
-        ));
-
-        // Retrieves interface availability and error information too.
-        params.put("selectInterfaces", "extend");
-
-        params.put("selectHostGroups", "extend");
+        Map<String, Object> params = getHostQueryParams();
 
         params.put("sortfield", "name");
         params.put("sortorder", "ASC");
 
-        JsonNode result =
-                zabbixApiClient.call("host.get", params);
+        JsonNode result =  zabbixApiClient.call("host.get", params);
 
         if (!result.isArray()) {
             throw new IllegalStateException(
@@ -57,58 +45,7 @@ public class HostQueryService {
         List<HostDTO> hosts = new ArrayList<>();
 
         for (JsonNode host : result) {
-
-            String hostId = host.path("hostid").asText();
-            String technicalName = host.path("host").asText();
-            String visibleName = host.path("name").asText();
-            String description = host.path("description").asText();
-
-            String status = host.path("status").asText();
-
-            String statusLabel = getHostStatusLabel(status);
-
-            String activeAvailable =
-                    host.path("active_available").asText("0");
-
-            String activeLabel =
-                    getAvailabilityLabel(activeAvailable);
-
-            String activeColor =
-                    getAvailabilityColor(activeAvailable);
-
-            List<HostInterfaceDTO> interfaces =
-                    parseInterfaces(host.path("interfaces"));
-
-            List<HostGroupDTO> groups =
-                    parseGroups(host.path("hostgroups"));
-
-            // Derive the main passive Agent interface availability.
-            // If no Agent interface exists, fall back to active checks.
-            String agentAvailability =
-                    getAgentAvailability(interfaces, activeAvailable);
-
-            String agentLabel =
-                    getAvailabilityLabel(agentAvailability);
-
-            String agentColor =
-                    getAvailabilityColor(agentAvailability);
-
-            hosts.add(new HostDTO(
-                    hostId,
-                    technicalName,
-                    visibleName,
-                    description,
-                    status,
-                    statusLabel,
-                    agentAvailability,
-                    agentLabel,
-                    agentColor,
-                    activeAvailable,
-                    activeLabel,
-                    activeColor,
-                    interfaces,
-                    groups
-            ));
+            hosts.add(mapToHostDTO(host));
         }
 
         return List.copyOf(hosts);
@@ -225,5 +162,101 @@ public class HostQueryService {
             case "4" -> "JMX";
             default -> "UNKNOWN";
         };
+    }
+
+
+    private HostDTO mapToHostDTO(JsonNode host) {
+
+        String hostId = host.path("hostid").asText();
+        String technicalName = host.path("host").asText();
+        String visibleName = host.path("name").asText();
+        String description = host.path("description").asText();
+
+        String status = host.path("status").asText();
+
+        String statusLabel = getHostStatusLabel(status);
+
+        String activeAvailable =
+                host.path("active_available").asText("0");
+
+        String activeLabel =
+                getAvailabilityLabel(activeAvailable);
+
+        String activeColor =
+                getAvailabilityColor(activeAvailable);
+
+        List<HostInterfaceDTO> interfaces =
+                parseInterfaces(host.path("interfaces"));
+
+        List<HostGroupDTO> groups =
+                parseGroups(host.path("hostgroups"));
+
+        String agentAvailability =
+                getAgentAvailability(interfaces, activeAvailable);
+
+        String agentLabel =
+                getAvailabilityLabel(agentAvailability);
+
+        String agentColor =
+                getAvailabilityColor(agentAvailability);
+
+        return new HostDTO(
+                hostId,
+                technicalName,
+                visibleName,
+                description,
+                status,
+                statusLabel,
+                agentAvailability,
+                agentLabel,
+                agentColor,
+                activeAvailable,
+                activeLabel,
+                activeColor,
+                interfaces,
+                groups
+        );
+    }
+
+    private Map<String, Object> getHostQueryParams() {
+
+        Map<String, Object> params = new LinkedHashMap<>();
+
+        params.put("output", List.of(
+                "hostid",
+                "host",
+                "name",
+                "description",
+                "status",
+                "active_available"
+        ));
+
+        params.put("selectInterfaces", "extend");
+        params.put("selectHostGroups", "extend");
+
+        return params;
+    }
+    public HostDTO getHostById(String hostId) {
+        if (hostId == null || hostId.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Host ID cannot be empty"
+            );
+        }
+
+        Map<String, Object> hostParams = getHostQueryParams();
+        hostParams.put("hostids", List.of(hostId));
+
+        JsonNode hostResult =
+                zabbixApiClient.call("host.get", hostParams);
+
+
+        if (!hostResult.isArray() || hostResult.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Host not found in Zabbix: " + hostId
+            );
+        }
+        return mapToHostDTO(hostResult.get(0));
     }
 }
